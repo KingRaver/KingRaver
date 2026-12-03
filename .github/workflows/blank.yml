@@ -23,6 +23,50 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # The README shows these saved copies, because GitHub's image proxy can give up on a slow
+      # live card and show a broken image. Same job as the snake: the push below replaces
+      # everything on the output branch.
+      - name: Save GitHub Intelligence cards
+        shell: bash
+        env:
+          OWNER: ${{ github.repository_owner }}
+          CARDS: https://github-readme-activity-graph-rho-azure.vercel.app
+          SAVED: https://raw.githubusercontent.com/${{ github.repository }}/output
+        run: |
+          mkdir -p dist
+
+          # Error cards also return 200, so a good card must contain text that only a real card has
+          is_good() {
+            [ -s "$1" ] && grep -qF "$2" "$1" && tail -c 100 "$1" | grep -qF '</svg>'
+          }
+
+          # save <file> <text only a real card has> <path and query>
+          save() {
+            local file="dist/$1" marker="$2" path="$3" try
+            for try in 1 2 3; do
+              # cb skips Vercel's saved copy, so each run gets fresh numbers
+              if curl -fsSL --max-time 30 -o "$file" "$CARDS/$path&cb=$(date +%s)" && is_good "$file" "$marker"; then
+                echo "Saved $1"
+                return 0
+              fi
+              echo "Try $try failed for $1"
+              sleep 10
+            done
+
+            echo "::warning::Could not get a good $1, so keeping the previous copy"
+            if curl -fsSL --retry 3 --max-time 30 -o "$file" "$SAVED/$1" && is_good "$file" "$marker"; then
+              return 0
+            fi
+            # Stop before the push, so the output branch stays as it was
+            echo "::error::No good copy of $1 to publish"
+            exit 1
+          }
+
+          save stats.svg 'data-testid="stars"' "stats?username=$OWNER&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=FF2BD6&icon_color=00F0FF&ring_color=FFF01F&text_color=E8FFE8"
+          save streak.svg 'streak_value_2' "streak?username=$OWNER&theme=tokyo-night&hide_border=true&bg_color=0D1117&color=FFF01F&title_color=00F0FF"
+          save activity-graph.svg 'ct-chart-line' "graph?username=$OWNER&theme=tokyo-night&hide_border=true&bg_color=0D1117&color=E8FFE8&title_color=BF5FFF&line=00F0FF&point=FF2BD6&show_private=true"
+          save top-langs.svg 'data-testid="lang-name"' "top-langs?username=$OWNER&langs_count=12&layout=compact&columns=4&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=39FF14&text_color=E8FFE8"
+
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v5
         with:
