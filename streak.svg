@@ -1,0 +1,57 @@
+
+    <svg
+        width="495"
+        height="200"
+        viewBox="0 0 495 200"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg">
+            <rect xmlns="http://www.w3.org/2000/svg" data-testid="card_bg" id="cardBg"
+            x="0" y="0" rx="0" height="100%" stroke="#E4E2E2" fill-opacity="1"
+            width="100%" fill="#0D1117" stroke-opacity="1" style="stroke:#0000; stroke-width:1;"/>
+
+            <style>
+                body {
+                    font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
+                }
+                .header {
+                    font: 600 20px 'Segoe UI', Ubuntu, Sans-Serif;
+                    text-align: center;
+                    color: #00F0FF;
+                    margin-top: 20px;
+                }
+                svg {
+                    font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
+                    user-select: none;
+                }
+            </style>
+
+            <foreignObject x="0" y="0" width="495" height="50">
+                <h1 xmlns="http://www.w3.org/1999/xhtml" class="header">
+                    KingRaver's Contribution Streak
+                </h1>
+            </foreignObject>
+            
+            <line x1="165" y1="65" x2="165" y2="150"
+                style="stroke:#0000; stroke-width:1; opacity:.5;"/>
+            <line x1="330" y1="65" x2="330" y2="150"
+                style="stroke:#0000; stroke-width:1; opacity:.5;"/>
+            
+            <g transform="translate(82.5, 0)">
+                <text x="0" y="115" text-anchor="middle" data-testid="streak_value_0"
+                    style="fill:#FFF01F; font-size:36px; font-weight:700;">8751</text>
+                <text x="0" y="140" text-anchor="middle" data-testid="streak_label_0"
+                    style="fill:#00F0FF; opacity:.75; font-size:13px;">Total Contributions</text>
+            </g>
+            <g transform="translate(247.5, 0)">
+                <text x="0" y="115" text-anchor="middle" data-testid="streak_value_1"
+                    style="fill:#FFF01F; font-size:36px; font-weight:700;">0</text>
+                <text x="0" y="140" text-anchor="middle" data-testid="streak_label_1"
+                    style="fill:#00F0FF; opacity:.75; font-size:13px;">Current Streak</text>
+            </g>
+            <g transform="translate(412.5, 0)">
+                <text x="0" y="115" text-anchor="middle" data-testid="streak_value_2"
+                    style="fill:#FFF01F; font-size:36px; font-weight:700;">209</text>
+                <text x="0" y="140" text-anchor="middle" data-testid="streak_label_2"
+                    style="fill:#00F0FF; opacity:.75; font-size:13px;">Longest Streak</text>
+            </g>
+    </svg>
