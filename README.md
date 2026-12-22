@@ -70,7 +70,7 @@ class VividVisions:
 <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" />
 <img src="https://img.shields.io/badge/Railway-0B0D0E?style=flat-square&logo=railway&logoColor=white" />
 </p>
-<a href="https://veritus.sbs/"><strong>🌐 veritus.sbs</strong></a>
+<a href="https://vividvisions.quest/projects/veritus"><strong>🌐 View Veritus</strong></a>
 </td>
 
 <td align="center" width="25%">
