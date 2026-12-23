@@ -99,7 +99,7 @@ class VividVisions:
     <img src="https://img.shields.io/badge/Turborepo-EF4444?style=flat-square&logo=turborepo&logoColor=white" />
     <img src="https://img.shields.io/badge/Zod-3E67B1?style=flat-square&logo=zod&logoColor=white" />
   </p>
-  <a href="https://www.voucher.social"><strong>🌐 voucher.social</strong></a>
+  <a href="https://vividvisions.quest/projects/voucher-social"><strong>🌐 View Voucher.Social</strong></a>
 </td>
 
 </tr>
